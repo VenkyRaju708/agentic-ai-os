@@ -1,7 +1,11 @@
 # Agentic AI OS — trace-replay prototype
 
-Reference implementation for the paper *"Agentic AI Operating Systems for Enterprise
-Autonomy: A Policy-Governed LLM Control Plane for Workload Scheduling and Failure Recovery"*.
+Reference implementation for the paper *"Policy-Governed Agentic AI Control Planes for Cloud
+Workload Orchestration: A Controlled Study of What the LLM, the Policy Gate, and Recovery Ordering
+Contribute"* (under review at IEEE Access).
+
+**Authors:** Venkatraman Viswanathan (Infiltra Technologies Private Limited, India) and
+Yashwanth Setty (Independent Researcher, USA).
 
 An LLM (local, via Ollama) **ranks** scheduling actions; a deterministic **policy engine**
 approves or rejects them; a **tool interface** is the only component that executes them.
@@ -36,7 +40,7 @@ If the dataset is not at the default kagglehub cache path, set `dataset_path` in
 ```bash
 python run_experiment.py --quick --audit          # smoke test: 1 window, 1 h, ~3 min
 python run_experiment.py --config config.medium.json --out results/medium --audit --keep-awake   # paper run
-python analyze.py results/medium                  # Table 1, paired comparisons, figures -> results/medium/report/
+python analyze.py results/medium                  # Table I, paired comparisons, figures -> results/medium/report/
 python run_experiment.py --strategies fifo,priority,agentic-nollm   # no LLM needed, seconds
 python run_experiment.py --audit                  # all 3 load levels (0.7 / 0.9 / 1.1)
 ```
@@ -75,7 +79,7 @@ removes any agentic run whose audit log still shows a call above 60 s so that a 
 (config, dataset SHA-256, LLM model digest, versions), `llm_cache.jsonl` (every prompt's
 response and measured latency), `audit/*.jsonl` (every decision, rejection and execution).
 
-## Policy-matched baselines and ablations (`results/grid/`, paper Section 6.4)
+## Policy-matched baselines and ablations (`results/grid/`, paper Section VI-D)
 
 Additional strategies (`agentic_os/ablations.py`), all run on the same windows, capacities and failure realisations:
 
@@ -92,7 +96,7 @@ python analyze_grid.py results/grid/per_run.csv > results/grid/analysis.txt
 `results/grid/analysis.txt` gives means per load (0.7 / 0.9 / 1.1; 8 windows x 3 seeds) and paired differences
 with 95% window-cluster bootstrap CIs.
 
-## Learned comparator: MAS-RL (`results/masrl/`, paper Sections 5.5 and 6.4, Supplement S2)
+## Learned comparator: MAS-RL (`results/masrl/`, paper Sections V-E and VI-D, Supplement S2)
 
 `agentic_os/masrl.py` keeps the whole control plane (candidate set, policy gate P1–P4, recovery agent,
 safe backfill) and replaces only the LLM ranking with a learned linear policy over 12 state x 10 candidate
@@ -119,7 +123,7 @@ Test-set J over all loads (lower is better): no-LLM control plane 0.453, MAS-RL 
 seed 4 never improved on its initial policy), latency-weighted 0.467, recovery-weighted 0.466, random ranking
 0.504, gated priority 0.574.
 
-## Zero decision time (`results/latency0/`, paper Section 6.4, Supplement S2)
+## Zero decision time (`results/latency0/`, paper Section VI-D, Supplement S2)
 
 `config.latency0.json` repeats the LLM run of `config.medium.json` (8 windows, load 0.9, failure seed 1,
 same model digest, temperature 0, seed 42) but charges every LLM decision 0 s on the simulated clock
